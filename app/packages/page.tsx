@@ -3,10 +3,9 @@ import Navbar from "../components/Navbar";
 import PackagesSection from "../components/PackagesSection";
 import ContactFooter from "../components/ContactFooter";
 import { packagesData } from "@/data/packagesData";
+import { siteConfig } from "@/config/site";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://devlooperstudio.com";
+const siteUrl = siteConfig.url;
 
 export const metadata: Metadata = {
   title: "Packages & Transparent Pricing Plans",
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
         alt: "devlooper studio packages and transparent pricing",
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
     title: "Packages & Pricing Plans | devlooper studio",
     description:
       "Explore curated web development, e-commerce, and mobile app packages with transparent pricing.",
-    images: ["/og-image.png"],
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -91,7 +90,7 @@ export default function PackagesPage() {
           __html: JSON.stringify(catalogSchema),
         }}
       />
-      <main className="min-h-screen bg-[#0b0f19] text-slate-100 pt-16">
+      <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] pt-16">
         <Navbar />
         <PackagesSection isStandalonePage={true} />
         <ContactFooter />

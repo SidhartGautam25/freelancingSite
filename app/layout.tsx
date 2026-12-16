@@ -1,28 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { CSSProperties } from "react";
 import "./globals.css";
 import { InquiryModalProvider } from "@/app/context/InquiryModalContext";
 import InquiryModal from "@/app/components/InquiryModal";
+import { fontVariablesClassName } from "@/config/fonts";
+import { siteConfig } from "@/config/site";
+import { activeTheme, themeToCssVars } from "@/theme/themeConfig";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://devlooperstudio.com";
+const siteUrl = siteConfig.url;
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0b0f19",
+  themeColor: activeTheme.colors.canvas,
 };
 
 export const metadata: Metadata = {
@@ -32,9 +23,8 @@ export const metadata: Metadata = {
       "devlooperstudio | Bespoke Web Engineering, Mobile Apps & Custom Software",
     template: "%s | devlooper studio",
   },
-  description:
-    "Full-cycle web development, high-performance cross-platform mobile apps, and custom enterprise software engineering for modern startups and businesses.",
-  applicationName: "devlooper studio",
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
   keywords: [
     "web development studio",
     "custom software development",
@@ -47,16 +37,13 @@ export const metadata: Metadata = {
     "UI UX design",
     "devlooper studio",
   ],
-  authors: [{ name: "devlooper studio", url: siteUrl }],
-  creator: "devlooper studio",
-  publisher: "devlooper studio",
+  authors: [{ name: siteConfig.name, url: siteUrl }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   formatDetection: {
     email: true,
     address: true,
     telephone: true,
-  },
-  alternates: {
-    canonical: siteUrl,
   },
   icons: {
     icon: [
@@ -74,15 +61,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
+    url: `${siteUrl}/`,
     title:
       "devlooperstudio | Bespoke Web Engineering, Mobile Apps & Custom Software",
-    description:
-      "Full-cycle web development, high-performance cross-platform mobile apps, and custom enterprise software engineering for modern startups and businesses.",
-    siteName: "devlooper studio",
+    description: siteConfig.description,
+    siteName: siteConfig.name,
     images: [
       {
-        url: "/og-image.png",
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
         alt: "devlooper studio - Premium Web & Software Engineering",
@@ -94,7 +80,7 @@ export const metadata: Metadata = {
     title: "devlooperstudio | Bespoke Web Engineering & Software Architecture",
     description:
       "Full-cycle web development, high-performance cross-platform mobile apps, and custom enterprise software engineering.",
-    images: ["/og-image.png"],
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
@@ -109,14 +95,16 @@ export const metadata: Metadata = {
   },
 };
 
+const sameAsLinks = siteConfig.socialLinks.map((s) => s.href);
+
 const jsonLdSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "devlooper studio",
-      url: siteUrl,
+      name: siteConfig.name,
+      url: `${siteUrl}/`,
       logo: {
         "@type": "ImageObject",
         url: `${siteUrl}/brand-logo.png`,
@@ -126,23 +114,19 @@ const jsonLdSchema = {
       image: `${siteUrl}/brand-logo.png`,
       description:
         "High-end bespoke web engineering, cross-platform apps, and custom software studio.",
-      sameAs: [
-        "https://github.com",
-        "https://linkedin.com",
-        "https://twitter.com",
-      ],
+      ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {}),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
-        email: "contact@devlooperstudio.com",
+        email: siteConfig.email,
         availableLanguage: ["English", "Hindi"],
       },
     },
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "devlooper studio",
+      url: `${siteUrl}/`,
+      name: siteConfig.name,
       description:
         "High-end bespoke web development, design, and software engineering for modern startups and businesses.",
       publisher: {
@@ -152,12 +136,12 @@ const jsonLdSchema = {
     {
       "@type": "ProfessionalService",
       "@id": `${siteUrl}/#service`,
-      name: "devlooper studio",
-      url: siteUrl,
+      name: siteConfig.name,
+      url: `${siteUrl}/`,
       logo: `${siteUrl}/brand-logo.png`,
-      image: `${siteUrl}/og-image.png`,
+      image: `${siteUrl}${siteConfig.ogImage}`,
       priceRange: "₹₹",
-      email: "contact@devlooperstudio.com",
+      email: siteConfig.email,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Bangalore",
@@ -177,13 +161,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cssVars = themeToCssVars(activeTheme) as CSSProperties;
+
   return (
     <html
       lang="en"
+      data-theme={activeTheme.id}
+      style={cssVars}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${fontVariablesClassName} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body
+        className="min-h-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]"
+        suppressHydrationWarning
+      >
         <script
           id="schema-org-graph"
           type="application/ld+json"

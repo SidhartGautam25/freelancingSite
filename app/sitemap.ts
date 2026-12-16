@@ -1,64 +1,32 @@
 import type { MetadataRoute } from "next";
-import { packagesData } from "@/data/packagesData";
 import { listArticles } from "@/lib/blogApi";
+import { siteConfig } from "@/config/site";
+
+// Stable release baseline so static route lastModified doesn't churn on every crawl
+const STATIC_LAST_MODIFIED = new Date("2026-12-17T00:00:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-    "https://devlooperstudio.com";
+  const baseUrl = siteConfig.url;
 
-  const currentDate = new Date();
+  let latestArticleDate = STATIC_LAST_MODIFIED;
+  const articleRoutes: MetadataRoute.Sitemap = [];
 
-  // Core Static Routes
-  const routes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/packages`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-  ];
-
-  // Dynamic Service / Package Catalog References
-  try {
-    const services = packagesData.agency.services;
-    for (const service of services) {
-      if (service.packages) {
-        for (const pkg of service.packages) {
-          routes.push({
-            url: `${baseUrl}/packages#${pkg.id}`,
-            lastModified: currentDate,
-            changeFrequency: "weekly",
-            priority: pkg.popular ? 0.85 : 0.75,
-          });
-        }
-      }
-    }
-  } catch (error) {
-    console.error("[Sitemap] Error building package entries:", error);
-  }
-
-  // Dynamic Published Articles
   try {
     const articles = await listArticles();
     for (const article of articles) {
-      routes.push({
+      const updated = article.updatedAt
+        ? new Date(article.updatedAt)
+        : article.publishedAt
+          ? new Date(article.publishedAt)
+          : STATIC_LAST_MODIFIED;
+
+      if (updated > latestArticleDate) {
+        latestArticleDate = updated;
+      }
+
+      articleRoutes.push({
         url: `${baseUrl}/blog/${article.slug}`,
-        lastModified: article.updatedAt
-          ? new Date(article.updatedAt)
-          : currentDate,
+        lastModified: updated,
         changeFrequency: "weekly",
         priority: 0.8,
       });
@@ -70,5 +38,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
-  return routes;
+  // Only real, canonical, indexable URLs (no #fragment URLs)
+  const coreRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/`,
+      lastModified: latestArticleDate,
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/packages`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: latestArticleDate,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+  ];
+
+  return [...coreRoutes, ...articleRoutes];
 }

@@ -59,11 +59,38 @@ export default function InquiryModal() {
   const { isOpen, closeInquiryModal, selectedPackage, sourceComponent } =
     useInquiryModal();
 
+  if (!isOpen) return null;
+
+  const modalKey = `${selectedPackage?.id || "none"}`;
+
+  return (
+    <InquiryModalBody
+      key={modalKey}
+      closeInquiryModal={closeInquiryModal}
+      selectedPackage={selectedPackage}
+      sourceComponent={sourceComponent}
+    />
+  );
+}
+
+interface InquiryModalBodyProps {
+  closeInquiryModal: () => void;
+  selectedPackage: ReturnType<typeof useInquiryModal>["selectedPackage"];
+  sourceComponent: string | undefined;
+}
+
+function InquiryModalBody({
+  closeInquiryModal,
+  selectedPackage,
+  sourceComponent,
+}: InquiryModalBodyProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
-  const [packageChoice, setPackageChoice] = useState<string>("none");
+  const [packageChoice, setPackageChoice] = useState<string>(
+    selectedPackage?.id || "none",
+  );
   const [projectDetails, setProjectDetails] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -73,7 +100,6 @@ export default function InquiryModal() {
     leadId: string;
   } | null>(null);
 
-  // Dynamically include selected package in options if not in predefined list
   const packageOptions = React.useMemo(() => {
     if (
       selectedPackage?.id &&
@@ -92,41 +118,25 @@ export default function InquiryModal() {
     return availablePackages;
   }, [selectedPackage]);
 
-  // Sync package selection when modal opens
-  useEffect(() => {
-    if (selectedPackage?.id) {
-      setPackageChoice(selectedPackage.id);
-    } else {
-      setPackageChoice("none");
-    }
-    setErrorMessage(null);
-    setSuccessData(null);
-  }, [selectedPackage, isOpen]);
-
-  // Handle ESC key to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen && !loading) {
+      if (e.key === "Escape" && !loading) {
         closeInquiryModal();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, loading, closeInquiryModal]);
-
-  if (!isOpen) return null;
+  }, [loading, closeInquiryModal]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
-    // Validate name
     if (!name.trim()) {
       setErrorMessage("Please enter your name.");
       return;
     }
 
-    // Validate email or phone requirement
     if (!email.trim() && !phone.trim()) {
       setErrorMessage(
         "Please provide either an email address or a phone number so we can reach you.",
@@ -136,7 +146,6 @@ export default function InquiryModal() {
 
     setLoading(true);
 
-    // Determine package payload
     let packagePayload:
       | {
           id: string;
@@ -181,7 +190,6 @@ export default function InquiryModal() {
         message: res.message,
         leadId: res.data.leadId,
       });
-      // Clear form inputs
       setName("");
       setEmail("");
       setPhone("");
@@ -196,26 +204,25 @@ export default function InquiryModal() {
     }
   };
 
+  const inputClass =
+    "w-full bg-[var(--bg-canvas)] border-2 border-[var(--border-ink)] rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all";
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      {/* Dark backdrop blur */}
+      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-[#111827]/60 backdrop-blur-xs transition-opacity"
         onClick={() => !loading && closeInquiryModal()}
       />
 
       {/* Modal Dialog Card */}
-      <div className="relative w-full max-w-xl bg-[#0b0f19] border border-blue-500/25 rounded-3xl p-6 sm:p-8 shadow-[0_0_50px_rgba(59,130,246,0.15)] z-10 overflow-hidden my-auto">
-        {/* Glow ambient decoration */}
-        <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-blue-500/15 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none" />
-
+      <div className="relative w-full max-w-xl brutal-surface rounded-2xl p-6 sm:p-8 z-10 overflow-hidden my-auto bg-[var(--bg-surface)]">
         {/* Close Button */}
         <button
           type="button"
           onClick={closeInquiryModal}
           disabled={loading}
-          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors border border-white/10 cursor-pointer disabled:opacity-40"
+          className="absolute top-5 right-5 w-9 h-9 rounded-xl bg-[var(--bg-canvas)] text-[var(--text-primary)] flex items-center justify-center brutal-btn cursor-pointer disabled:opacity-40"
           aria-label="Close modal"
         >
           <svg
@@ -227,16 +234,15 @@ export default function InquiryModal() {
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth={2}
+              strokeWidth={2.5}
               d="M6 18L18 6M6 6l12 12"
             />
           </svg>
         </button>
 
         {successData ? (
-          /* SUCCESS STATE */
           <div className="py-8 text-center">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/10">
+            <div className="w-16 h-16 rounded-2xl bg-[var(--accent-mint-soft)] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)] text-[var(--text-primary)] flex items-center justify-center mx-auto mb-5">
               <svg
                 className="w-8 h-8"
                 fill="none"
@@ -252,18 +258,18 @@ export default function InquiryModal() {
               </svg>
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2">
+            <h3 className="text-2xl font-extrabold text-[var(--text-primary)] mb-2">
               Inquiry Sent Successfully!
             </h3>
-            <p className="text-slate-300 text-sm max-w-md mx-auto mb-6 leading-relaxed">
+            <p className="text-[var(--text-secondary)] text-sm max-w-md mx-auto mb-6 leading-relaxed">
               {successData.message}
             </p>
 
-            <div className="inline-block bg-white/[0.04] border border-white/10 rounded-2xl px-5 py-3 mb-8 text-left">
-              <p className="text-xs uppercase text-slate-500 tracking-wider font-semibold mb-0.5">
+            <div className="inline-block bg-[var(--bg-canvas)] border-2 border-[var(--border-ink)] rounded-xl px-5 py-3 mb-8 text-left">
+              <p className="text-[11px] font-mono uppercase text-[var(--text-muted)] tracking-wider font-bold mb-0.5">
                 Reference ID
               </p>
-              <p className="text-xs sm:text-sm font-mono text-cyan-300 select-all">
+              <p className="text-xs sm:text-sm font-mono font-bold text-[var(--accent-primary)] select-all">
                 {successData.leadId}
               </p>
             </div>
@@ -272,34 +278,31 @@ export default function InquiryModal() {
               <button
                 type="button"
                 onClick={closeInquiryModal}
-                className="w-full sm:w-auto px-8 py-3 rounded-full bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition-colors shadow-lg cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[var(--text-primary)] text-[var(--bg-surface)] font-bold text-sm brutal-btn cursor-pointer"
               >
                 Close Window
               </button>
             </div>
           </div>
         ) : (
-          /* INQUIRY FORM */
           <div>
-            {/* Header */}
-            <div className="mb-6">
-              <span className="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-1 block">
+            <div className="mb-6 pr-10">
+              <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[var(--accent-cyan-soft)] border border-[var(--border-ink)] text-[var(--text-primary)] font-bold mb-2">
                 Let&apos;s Build Together
               </span>
-              <h2 className="text-2xl font-bold text-white tracking-tight">
+              <h2 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">
                 Start Your Project
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
                 Fill in your details below and our team will prepare a custom
                 proposal and scope timeline.
               </p>
             </div>
 
-            {/* Error Banner */}
             {errorMessage && (
-              <div className="mb-5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm flex items-start gap-2.5">
+              <div className="mb-5 p-3.5 rounded-xl bg-[var(--accent-rose-soft)] border-2 border-[var(--border-ink)] text-[var(--text-primary)] text-xs sm:text-sm font-medium flex items-start gap-2.5">
                 <svg
-                  className="w-4 h-4 shrink-0 mt-0.5"
+                  className="w-4 h-4 shrink-0 mt-0.5 text-[var(--accent-rose)]"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -307,7 +310,7 @@ export default function InquiryModal() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={2.2}
                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                   />
                 </svg>
@@ -316,10 +319,9 @@ export default function InquiryModal() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Full Name */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Full Name <span className="text-cyan-400">*</span>
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] mb-1.5">
+                  Full Name <span className="text-[var(--accent-rose)]">*</span>
                 </label>
                 <input
                   type="text"
@@ -327,14 +329,13 @@ export default function InquiryModal() {
                   placeholder="e.g. Sidharth Gautam"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all"
+                  className={inputClass}
                 />
               </div>
 
-              {/* Email & Phone Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -342,11 +343,11 @@ export default function InquiryModal() {
                     placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] mb-1.5">
                     Phone / WhatsApp
                   </label>
                   <input
@@ -354,25 +355,23 @@ export default function InquiryModal() {
                     placeholder="+91 9876543210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              {/* Requirement reminder */}
-              <p className="text-[11px] text-slate-400 italic">
+              <p className="text-[11px] text-[var(--text-muted)] italic">
                 * Please provide either email or phone so we can reach you.
               </p>
 
-              {/* Selected Package Selector */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] mb-1.5">
                   Interested Package / Service
                 </label>
                 <select
                   value={packageChoice}
                   onChange={(e) => setPackageChoice(e.target.value)}
-                  className="w-full bg-[#0a0f1d] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all cursor-pointer"
+                  className={`${inputClass} cursor-pointer`}
                 >
                   <option value="none">
                     Custom Quote / General Discussion
@@ -388,11 +387,10 @@ export default function InquiryModal() {
                 </select>
               </div>
 
-              {/* Company / Brand Name */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] mb-1.5">
                   Company / Startup Name{" "}
-                  <span className="text-slate-500 text-[10px] lowercase">
+                  <span className="text-[var(--text-muted)] text-[10px] lowercase font-sans font-normal">
                     (optional)
                   </span>
                 </label>
@@ -401,15 +399,14 @@ export default function InquiryModal() {
                   placeholder="e.g. Acme Innovations"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all"
+                  className={inputClass}
                 />
               </div>
 
-              {/* Project Details */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] mb-1.5">
                   Project Details / Requirements{" "}
-                  <span className="text-slate-500 text-[10px] lowercase">
+                  <span className="text-[var(--text-muted)] text-[10px] lowercase font-sans font-normal">
                     (optional)
                   </span>
                 </label>
@@ -418,21 +415,20 @@ export default function InquiryModal() {
                   placeholder="Briefly describe what you are looking to build, desired features, or launch timeline..."
                   value={projectDetails}
                   onChange={(e) => setProjectDetails(e.target.value)}
-                  className="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all resize-none"
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
-              {/* Submit CTA */}
               <div className="pt-2">
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-6 rounded-full font-bold text-sm text-slate-900 bg-white hover:bg-slate-100 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-[0_0_30px_rgba(255,255,255,0.2)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-primary-text)] brutal-btn disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? (
                     <>
                       <svg
-                        className="animate-spin -ml-1 mr-2 h-4 w-4 text-slate-900"
+                        className="animate-spin -ml-1 mr-2 h-4 w-4"
                         fill="none"
                         viewBox="0 0 24 24"
                       >

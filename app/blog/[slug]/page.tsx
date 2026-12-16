@@ -11,10 +11,9 @@ import {
   publicAssetUrl,
   Article,
 } from "@/lib/blogApi";
+import { siteConfig } from "@/config/site";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://devlooperstudio.com";
+const siteUrl = siteConfig.url;
 
 interface ArticlePageProps {
   params: Promise<{
@@ -43,7 +42,7 @@ export async function generateMetadata({
     const article = await getArticle(slug);
     const ogImage = article.heroImageUrl
       ? publicAssetUrl(article.heroImageUrl)
-      : `${siteUrl}/og-image.png`;
+      : `${siteUrl}${siteConfig.ogImage}`;
 
     return {
       title: `${article.title}`,
@@ -63,7 +62,7 @@ export async function generateMetadata({
         publishedTime: article.publishedAt || undefined,
         modifiedTime: article.updatedAt || undefined,
         authors: article.authors?.map((a) => a.name) || [
-          article.authorName || "devlooper studio",
+          article.authorName || siteConfig.name,
         ],
         images: [
           {
@@ -121,13 +120,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     }
   };
 
-  const writtenDate = formatLocalDate(article.publishedAt);
   const updatedDate =
     article.updatedAt && article.updatedAt !== article.publishedAt
       ? formatLocalDate(article.updatedAt)
       : null;
 
-  // JSON-LD BlogPosting Schema
   const jsonLdArticle = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -135,7 +132,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     description: article.excerpt || article.title,
     image: article.heroImageUrl
       ? publicAssetUrl(article.heroImageUrl)
-      : `${siteUrl}/og-image.png`,
+      : `${siteUrl}${siteConfig.ogImage}`,
     datePublished: article.publishedAt || article.createdAt,
     dateModified: article.updatedAt || article.createdAt,
     author: {
@@ -144,10 +141,10 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "devlooper studio",
+      name: siteConfig.name,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/brand-logo.png`,
+        url: `${siteUrl}${siteConfig.brandLogo}`,
       },
     },
     mainEntityOfPage: {
@@ -157,7 +154,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col">
       <script
         id="article-blog-posting-schema"
         type="application/ld+json"
@@ -168,20 +165,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
       <Navbar />
 
-      <main className="flex-1 pb-24 relative">
-        {/* Ambient atmospheric lighting safely clipped */}
-        <div
-          className="absolute inset-0 overflow-hidden pointer-events-none"
-          aria-hidden="true"
-        >
-          <div className="absolute top-16 left-1/3 w-[500px] h-[300px] rounded-full bg-cyan-500/10 blur-[130px]" />
-          <div className="absolute top-80 right-1/4 w-[450px] h-[450px] rounded-full bg-purple-500/10 blur-[140px]" />
-        </div>
-
-        {/* 1. Full-width Hero Image at the very top */}
+      <main className="flex-1 pb-24 relative border-b-2 border-[var(--border-ink)]">
+        {/* Hero Image */}
         {article.heroImageUrl ? (
-          <div className="relative w-full bg-[#050913] border-b border-white/10 overflow-hidden pt-16 sm:pt-20">
-            <div className="relative w-full h-[320px] sm:h-[420px] md:h-[500px] lg:h-[560px] xl:h-[620px]">
+          <div className="relative w-full bg-[var(--bg-surface-alt)] border-b-2 border-[var(--border-ink)] overflow-hidden pt-16 sm:pt-20">
+            <div className="relative w-full h-[300px] sm:h-[400px] md:h-[480px] lg:h-[540px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={publicAssetUrl(article.heroImageUrl)}
@@ -189,8 +177,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                 className="w-full h-full object-cover object-center"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/25 to-transparent pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0b0f19]/50 via-transparent to-transparent pointer-events-none" />
             </div>
           </div>
         ) : (
@@ -198,59 +184,59 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         )}
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
-          {/* Main 2-Column Content Layout: Left Sticky Sidebar + Right Article */}
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] xl:grid-cols-[300px_1fr] gap-10 lg:gap-14 xl:gap-16 items-start">
-            {/* Left Column: Sticky Sidebar (Fixed once scrolled down past the hero image) */}
+            {/* Left Sticky Sidebar */}
             <aside className="hidden lg:block sticky top-24 self-start space-y-6 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 z-20">
               <TableOfContents toc={article.toc || []} />
 
-              {/* Share / Back to Blog Card */}
-              <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 text-xs space-y-3">
-                <span className="font-semibold text-slate-300 block uppercase tracking-wider">
+              <div className="p-5 rounded-2xl brutal-surface-sm text-xs space-y-3">
+                <span className="font-mono font-bold text-[var(--text-primary)] block uppercase tracking-wider">
                   Navigation
                 </span>
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
+                  className="inline-flex items-center gap-1.5 text-[var(--accent-primary)] hover:text-[var(--accent-primary-hover)] transition-colors font-bold"
                 >
                   &larr; Back to all articles
                 </Link>
               </div>
             </aside>
 
-            {/* Right Column: Breadcrumbs, Header, and Article Body */}
+            {/* Right Article Column */}
             <article className="min-w-0">
-              {/* Breadcrumb Navigation */}
+              {/* Breadcrumb */}
               <nav
                 aria-label="Breadcrumb"
-                className="mb-6 flex items-center gap-2 text-xs text-slate-400"
+                className="mb-6 flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]"
               >
-                <Link href="/" className="hover:text-white transition-colors">
+                <Link
+                  href="/"
+                  className="hover:text-[var(--text-primary)] transition-colors font-bold"
+                >
                   Home
                 </Link>
                 <span>/</span>
                 <Link
                   href="/blog"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[var(--text-primary)] transition-colors font-bold"
                 >
                   Blog
                 </Link>
                 <span>/</span>
-                <span className="text-slate-300 truncate max-w-xs sm:max-w-md">
+                <span className="text-[var(--text-secondary)] truncate max-w-xs sm:max-w-md">
                   {article.title}
                 </span>
               </nav>
 
-              {/* Article Header */}
+              {/* Header */}
               <header className="mb-10">
-                {/* Tech Stack Badges */}
                 {article.techStacks && article.techStacks.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-4">
                     {article.techStacks.map((stack) => (
                       <Link
                         key={stack.id}
                         href={`/blog?techStack=${encodeURIComponent(stack.slug)}`}
-                        className="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/25 transition-colors"
+                        className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[var(--accent-cyan-soft)] border border-[var(--border-ink)] text-[var(--text-primary)] hover:bg-[var(--accent-warm-soft)] transition-colors"
                       >
                         {stack.name}
                       </Link>
@@ -258,67 +244,62 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                   </div>
                 )}
 
-                {/* H1 Heading directly from article.title */}
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-6 leading-[1.18]">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-primary)] mb-5 leading-[1.15]">
                   {article.title}
                 </h1>
 
-                {/* Excerpt if present */}
                 {article.excerpt && (
-                  <p className="text-lg sm:text-xl text-slate-300/90 leading-relaxed mb-6 font-normal">
+                  <p className="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed mb-6 font-normal">
                     {article.excerpt}
                   </p>
                 )}
 
-                {/* Byline */}
-                <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-slate-400 pt-4 border-t border-white/10">
-                  <div className="flex items-center gap-2 text-slate-200 font-medium">
-                    <span className="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-xs border border-cyan-500/30">
+                <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs sm:text-sm text-[var(--text-secondary)] pt-4 border-t-2 border-[var(--border-ink)]">
+                  <div className="flex items-center gap-2 text-[var(--text-primary)] font-bold">
+                    <span className="w-7 h-7 rounded-lg bg-[var(--accent-warm-soft)] text-[var(--text-primary)] flex items-center justify-center font-bold text-xs border-2 border-[var(--border-ink)]">
                       {authorDisplay.charAt(0).toUpperCase()}
                     </span>
                     <span>{authorDisplay}</span>
                   </div>
 
                   {article.language && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-mono">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-ink)] text-[var(--text-primary)] text-xs font-mono font-bold">
                       {article.language}
                     </span>
                   )}
 
-                  {/* {writtenDate && <span>Written on {writtenDate}</span>} */}
-
                   {updatedDate && (
-                    <span className="text-slate-500">
+                    <span className="text-[var(--text-muted)]">
                       • Updated {updatedDate}
                     </span>
                   )}
                 </div>
               </header>
 
-              {/* Mobile Table of Contents */}
+              {/* Mobile TOC */}
               {article.toc && article.toc.length > 0 && (
                 <div className="block lg:hidden mb-10">
                   <TableOfContents toc={article.toc} />
                 </div>
               )}
 
-              {/* Article Content Blocks */}
+              {/* Body */}
               <ArticleBody blocks={article.content?.blocks || []} />
 
-              {/* End of Article Divider & CTA */}
-              <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+              {/* End CTA */}
+              <div className="mt-16 p-7 rounded-2xl brutal-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-1">
+                  <h3 className="text-lg font-extrabold text-[var(--text-primary)] mb-1">
                     Have questions about this architecture?
                   </h3>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm text-[var(--text-secondary)]">
                     Our engineering studio builds and deploys scalable
                     production platforms.
                   </p>
                 </div>
                 <Link
                   href="/#contact"
-                  className="px-6 py-3 rounded-full bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition-colors shadow-lg whitespace-nowrap"
+                  className="px-6 py-3 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-primary-text)] font-bold text-sm brutal-btn whitespace-nowrap"
                 >
                   Talk to Engineers &rarr;
                 </Link>
@@ -326,21 +307,21 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </article>
           </div>
 
-          {/* Related Articles Section */}
+          {/* Related Articles */}
           {article.relatedArticles && article.relatedArticles.length > 0 && (
-            <section className="mt-24 pt-16 border-t border-white/10">
+            <section className="mt-20 pt-14 border-t-2 border-[var(--border-ink)]">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <span className="text-xs uppercase font-semibold text-cyan-400 tracking-wider block mb-1">
+                  <span className="text-xs font-mono uppercase font-bold text-[var(--accent-primary)] tracking-wider block mb-1">
                     Keep Reading
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
                     Related Engineering Articles
                   </h2>
                 </div>
                 <Link
                   href="/blog"
-                  className="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+                  className="text-xs sm:text-sm font-bold text-[var(--accent-primary)] hover:text-[var(--accent-primary-hover)] transition-colors"
                 >
                   View All &rarr;
                 </Link>
@@ -351,11 +332,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                   <Link
                     key={rel.id}
                     href={`/blog/${rel.slug}`}
-                    className="group rounded-2xl glass-panel border border-white/10 hover:border-cyan-500/40 p-5 flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-xl"
+                    className="group rounded-2xl brutal-card-interactive p-5 flex flex-col justify-between"
                   >
                     <div>
                       {rel.heroImageUrl && (
-                        <div className="relative aspect-[16/9] rounded-xl overflow-hidden mb-4 bg-[#070b14]">
+                        <div className="relative aspect-[16/9] rounded-xl overflow-hidden mb-4 border border-[var(--border-ink)] bg-[var(--bg-surface-alt)]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={publicAssetUrl(rel.heroImageUrl)}
@@ -365,24 +346,24 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                           />
                         </div>
                       )}
-                      <h3 className="font-bold text-white text-base leading-snug group-hover:text-cyan-200 transition-colors line-clamp-2 mb-2">
+                      <h3 className="font-bold text-[var(--text-primary)] text-base leading-snug group-hover:text-[var(--accent-primary)] transition-colors line-clamp-2 mb-2">
                         {rel.title}
                       </h3>
                       {rel.excerpt && (
-                        <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
                           {rel.excerpt}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-cyan-400 font-semibold">
+                    <div className="mt-4 pt-3 border-t border-[var(--border-muted)] flex items-center justify-between text-xs text-[var(--accent-primary)] font-bold">
                       <span>Read article</span>
                       <svg
                         className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
-                        strokeWidth={2}
+                        strokeWidth={2.2}
                       >
                         <path
                           strokeLinecap="round"

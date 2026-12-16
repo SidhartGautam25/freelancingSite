@@ -2,51 +2,42 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { theme } from "@/theme/themeConfig";
 import { useInquiryModal } from "@/app/context/InquiryModalContext";
+import { siteConfig } from "@/config/site";
 
 export default function ContactFooter() {
   const { openInquiryModal } = useInquiryModal();
+
   return (
     <footer
       id="contact"
-      className="relative pb-12 px-6 border-t border-slate-800/60 bg-[#0b0f19] overflow-hidden"
+      className="relative pb-12 px-4 sm:px-6 lg:px-8 bg-[var(--bg-canvas)] overflow-hidden"
     >
-      {/* Ambient background glow */}
-      <div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full pointer-events-none opacity-20 blur-3xl"
-        style={{ background: theme.colors.primary }}
-      />
-
-      <div className="max-w-7xl mx-auto pt-20 pb-12">
-        {/* Banner Card Inspired by User's Reference Screenshot (Image 4) */}
-        <div
-          className="rounded-3xl p-8 sm:p-12 md:p-16 mb-20 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-8"
-          style={theme.sections.contactBanner.style}
-        >
-          {/* Subtle light streak / haze */}
-          <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blue-400/15 blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none" />
-
-          <div className="max-w-2xl relative z-10">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-100 mb-4 tracking-tight leading-tight">
+      <div className="max-w-7xl mx-auto pt-20 pb-8">
+        {/* Call-to-Action Banner Card */}
+        <div className="brutal-surface rounded-2xl p-8 sm:p-12 md:p-14 mb-16 bg-[var(--bg-surface)] flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[var(--accent-warm-soft)] border-2 border-[var(--border-ink)] text-[var(--text-primary)] mb-4">
+              Start a Conversation
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[var(--text-primary)] mb-3 tracking-tight leading-tight">
               Ready to build something{" "}
-              <span className="text-gradient">impactful?</span>
+              <span className="brutal-highlight">impactful?</span>
             </h2>
-            <p className="text-base sm:text-lg text-blue-100/80 leading-relaxed">
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
               From concept to scalable production deployment — we are ready to
               partner with you. Let&apos;s discuss your vision and delivery
               timeline.
             </p>
           </div>
 
-          <div className="relative z-10 shrink-0">
+          <div className="shrink-0">
             <button
               type="button"
               onClick={() =>
                 openInquiryModal({ sourceComponent: "footer-banner" })
               }
-              className="inline-flex items-center gap-2.5 bg-white text-[#0a1128] px-8 py-4 rounded-full font-bold text-base hover:bg-gray-100 hover:scale-105 transition-all shadow-[0_10px_25px_rgba(0,0,0,0.3)] cursor-pointer"
+              className="inline-flex items-center gap-2.5 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-primary-text)] px-8 py-4 rounded-xl font-bold text-base brutal-btn cursor-pointer"
             >
               <span>Get in touch</span>
               <svg
@@ -67,45 +58,47 @@ export default function ContactFooter() {
         </div>
 
         {/* Footer Navigation & Credits */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12 text-sm text-gray-400 border-b border-white/5 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-sm text-[var(--text-secondary)] border-b-2 border-[var(--border-ink)] pb-10">
           <div className="md:col-span-2">
             <Link
               href="/"
-              className="text-xl font-bold tracking-tight text-white flex items-center gap-3 mb-3 group"
+              className="text-xl font-bold tracking-tight text-[var(--text-primary)] flex items-center gap-3 mb-3 group"
             >
-              <div className="relative w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center bg-[#010818] border border-blue-500/25 shadow-[0_0_12px_rgba(6,182,212,0.3)] shrink-0 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center bg-[#010818] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)] shrink-0">
                 <Image
-                  src="/logo-icon.png"
-                  alt="devlooper studio logo"
-                  width={32}
-                  height={32}
+                  src={siteConfig.logoIcon}
+                  alt={`${siteConfig.name} logo`}
+                  width={36}
+                  height={36}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="font-semibold tracking-tight">
-                <span className="text-white">devlooper</span>
-                <span className="text-slate-200">studio</span>
+              <span className="font-[family-name:var(--font-display)] font-bold tracking-tight">
+                <span>{siteConfig.brandLeft}</span>{" "}
+                <span className="font-semibold text-[var(--text-secondary)]">
+                  {siteConfig.brandRight}
+                </span>
               </span>
             </Link>
-            <p className="text-gray-400 text-xs sm:text-sm max-w-sm leading-relaxed mb-4">
+            <p className="text-[var(--text-secondary)] text-xs sm:text-sm max-w-sm leading-relaxed mb-4">
               High-end bespoke web engineering, cross-platform apps, and custom
               enterprise software for modern businesses.
             </p>
-            <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Available for Q3/Q4 Project Bookings
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-mint-soft)] border border-[var(--border-ink)] text-xs text-[var(--text-primary)] font-mono font-bold">
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-emerald)]" />
+              {siteConfig.availabilityLabel}
             </div>
           </div>
 
           <div>
-            <p className="text-xs uppercase tracking-wider text-white font-semibold mb-3">
+            <p className="text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] font-bold mb-3">
               Quick Links
             </p>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li>
                 <Link
                   href="/#services"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[var(--accent-primary)] font-medium transition-colors"
                 >
                   Core Expertise
                 </Link>
@@ -113,7 +106,7 @@ export default function ContactFooter() {
               <li>
                 <Link
                   href="/#tech-stack"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[var(--accent-primary)] font-medium transition-colors"
                 >
                   Tech Stack
                 </Link>
@@ -121,15 +114,15 @@ export default function ContactFooter() {
               <li>
                 <Link
                   href="/packages"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[var(--accent-primary)] font-medium transition-colors"
                 >
-                  Packages & Pricing
+                  Packages &amp; Pricing
                 </Link>
               </li>
               <li>
                 <Link
                   href="/blog"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[var(--accent-primary)] font-medium transition-colors"
                 >
                   Engineering Blog
                 </Link>
@@ -137,7 +130,7 @@ export default function ContactFooter() {
               <li>
                 <Link
                   href="/#work"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[var(--accent-primary)] font-medium transition-colors"
                 >
                   Featured Case Studies
                 </Link>
@@ -146,45 +139,49 @@ export default function ContactFooter() {
           </div>
 
           <div>
-            <p className="text-xs uppercase tracking-wider text-white font-semibold mb-3">
+            <p className="text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] font-bold mb-3">
               Direct Contact
             </p>
             <ul className="space-y-2 text-xs sm:text-sm">
               <li>
                 <a
-                  href="mailto:contact@devlooperstudio.com"
-                  className="hover:text-white transition-colors"
+                  href={`mailto:${siteConfig.email}`}
+                  className="hover:text-[var(--accent-primary)] font-medium transition-colors"
                 >
-                  contact@devlooperstudio.com
+                  {siteConfig.email}
                 </a>
               </li>
               <li>
-                <span className="text-gray-500">
-                  Bangalore & Remote Globally
+                <span className="text-[var(--text-muted)]">
+                  {siteConfig.location}
                 </span>
               </li>
-              <li className="pt-2 flex gap-4 text-gray-400">
-                <a href="#" className="hover:text-white transition-colors">
-                  GitHub
-                </a>
-                <a href="#" className="hover:text-white transition-colors">
-                  LinkedIn
-                </a>
-                <a href="#" className="hover:text-white transition-colors">
-                  Twitter
-                </a>
-              </li>
+              {siteConfig.socialLinks.length > 0 && (
+                <li className="pt-2 flex gap-4 font-semibold">
+                  {siteConfig.socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[var(--accent-primary)] transition-colors"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </li>
+              )}
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center text-xs text-[var(--text-muted)] gap-4">
           <div suppressHydrationWarning>
-            &copy; {new Date().getFullYear()} devlooperstudio. All rights
+            &copy; {new Date().getFullYear()} {siteConfig.shortName}. All rights
             reserved.
           </div>
-          <div className="text-gray-500">
-            Engineered with Next.js, TypeScript & Tailwind CSS
+          <div className="font-mono">
+            Engineered with Next.js, TypeScript &amp; Tailwind CSS
           </div>
         </div>
       </div>
