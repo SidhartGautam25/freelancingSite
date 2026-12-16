@@ -59,10 +59,10 @@ export default function BlogFilterBar({
             placeholder="Search articles by title, keywords, or topics..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white/[0.04] border border-white/10 rounded-full pl-12 pr-28 py-3.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-400 transition-all backdrop-blur-md"
+            className="w-full bg-[var(--bg-surface)] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)] rounded-2xl pl-12 pr-28 py-3.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition-all"
           />
           <svg
-            className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="w-5 h-5 text-[var(--text-muted)] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -76,7 +76,7 @@ export default function BlogFilterBar({
           </svg>
           <button
             type="submit"
-            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-full text-xs font-bold text-slate-900 bg-white hover:bg-slate-100 transition-all shadow-md cursor-pointer disabled:opacity-50"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-2 rounded-xl text-xs font-bold text-[var(--accent-primary-text)] bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] border-2 border-[var(--border-ink)] cursor-pointer disabled:opacity-50"
             disabled={isPending}
           >
             {isPending ? "Filtering..." : "Search"}
@@ -85,14 +85,14 @@ export default function BlogFilterBar({
       </form>
 
       {/* Tech Stack Filter Chips */}
-      <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+      <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
         <button
           type="button"
           onClick={() => updateFilters({ techStack: "" })}
-          className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+          className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wide brutal-btn cursor-pointer ${
             !activeTechStack
-              ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.25)]"
-              : "bg-white/[0.03] text-slate-400 hover:text-white border border-white/10 hover:border-white/20"
+              ? "bg-[var(--accent-primary)] text-[var(--accent-primary-text)]"
+              : "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)]"
           }`}
         >
           All Topics
@@ -108,10 +108,10 @@ export default function BlogFilterBar({
               onClick={() =>
                 updateFilters({ techStack: isActive ? "" : stack.slug })
               }
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wide brutal-btn cursor-pointer ${
                 isActive
-                  ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.25)]"
-                  : "bg-white/[0.03] text-slate-400 hover:text-white border border-white/10 hover:border-white/20"
+                  ? "bg-[var(--accent-primary)] text-[var(--accent-primary-text)]"
+                  : "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)]"
               }`}
             >
               {stack.name}

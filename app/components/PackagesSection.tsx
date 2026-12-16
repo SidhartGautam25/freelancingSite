@@ -25,30 +25,21 @@ export default function PackagesSection({
   return (
     <section
       id="packages"
-      className="relative py-28 px-6 z-10 overflow-hidden border-t border-slate-800/60 bg-[#0c1220]"
+      className="relative py-24 px-4 sm:px-6 lg:px-8 z-10 overflow-hidden bg-[var(--bg-canvas)] border-b-2 border-[var(--border-ink)]"
     >
-      {/* Dot Matrix Shading Pattern */}
+      {/* Subtle Dot Matrix Pattern */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-60"
+        className="absolute inset-0 pointer-events-none opacity-65"
         style={theme.patterns.dotMatrix}
-      />
-
-      {/* Atmospheric Hazy Violet Ambient Glow (soft and gentle on eyes) */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 45% at 50% 15%, rgba(139, 92, 246, 0.08), transparent 75%)",
-        }}
+        aria-hidden
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Standalone Page Back Navigation */}
         {isStandalonePage && (
           <div className="mb-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[var(--text-primary)] px-4 py-2 rounded-xl bg-[var(--bg-surface)] brutal-btn group"
             >
               <svg
                 className="w-4 h-4 transition-transform group-hover:-translate-x-1"
@@ -59,7 +50,7 @@ export default function PackagesSection({
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
+                  strokeWidth={2.2}
                   d="M15 19l-7-7 7-7"
                 />
               </svg>
@@ -69,25 +60,28 @@ export default function PackagesSection({
         )}
 
         {/* Section Header */}
-        <div className="text-center mb-14">
-          <div
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 border ${theme.sections.packages.badgeClass}`}
-          >
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-4 bg-[var(--accent-violet-soft)] text-[#5b21b6] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)]">
             {isStandalonePage
               ? "Full Service Catalog"
-              : "Transparent Pricing & Services"}
+              : theme.sections.packages.badgeText}
           </div>
           {isStandalonePage ? (
-            <h1 className="text-3xl md:text-5xl font-bold mb-4 text-slate-100">
-              All Packages &{" "}
-              <span className="text-gradient">Service Plans</span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 text-[var(--text-primary)] tracking-tight">
+              All Packages &amp;{" "}
+              <span className="underline decoration-4 decoration-[var(--accent-highlight)] underline-offset-4">
+                Service Plans
+              </span>
             </h1>
           ) : (
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-100">
-              Packages & <span className="text-gradient">Pricing Plans</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold mb-4 text-[var(--text-primary)] tracking-tight">
+              Packages &amp;{" "}
+              <span className="underline decoration-4 decoration-[var(--accent-highlight)] underline-offset-4">
+                Pricing Plans
+              </span>
             </h2>
           )}
-          <p className="text-slate-300/90 max-w-2xl mx-auto text-base">
+          <p className="text-[var(--text-secondary)] max-w-2xl mx-auto text-base">
             Clear, honest pricing with zero hidden fees. Select a package
             tailored to your business scale, or reach out for a custom
             enterprise solution.
@@ -95,31 +89,30 @@ export default function PackagesSection({
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-12">
-          {services.map((svc, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveCategoryIndex(idx)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                activeCategoryIndex === idx
-                  ? "text-white shadow-lg shadow-purple-600/25 border border-transparent"
-                  : "glass-panel text-gray-300 hover:text-white hover:bg-white/10"
-              }`}
-              style={
-                activeCategoryIndex === idx
-                  ? { background: theme.gradients.primaryButton }
-                  : undefined
-              }
-            >
-              {svc.category}
-            </button>
-          ))}
+        <div className="flex flex-wrap justify-center gap-2.5 md:gap-3 mb-10">
+          {services.map((svc, idx) => {
+            const isActive = activeCategoryIndex === idx;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveCategoryIndex(idx)}
+                className={`px-5 py-2.5 rounded-full text-sm font-bold brutal-btn cursor-pointer ${
+                  isActive
+                    ? "bg-[var(--accent-primary)] text-[var(--accent-primary-text)]"
+                    : "bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)]"
+                }`}
+              >
+                {svc.category}
+              </button>
+            );
+          })}
         </div>
 
         {/* Active Category Description */}
         {activeCategory.description && (
-          <div className="text-center mb-10 -mt-4">
-            <p className="text-sm text-gray-400 max-w-xl mx-auto italic">
+          <div className="text-center mb-10">
+            <p className="text-sm text-[var(--text-secondary)] max-w-xl mx-auto">
               {activeCategory.description}
             </p>
           </div>
@@ -134,27 +127,27 @@ export default function PackagesSection({
           </div>
         )}
 
-        {/* Enterprise & Custom Software Deliverables View */}
+        {/* Enterprise Deliverables View */}
         {activeCategory.deliverables && (
-          <div className="glass-panel p-8 md:p-12 rounded-3xl max-w-4xl mx-auto border border-blue-500/20 shadow-xl shadow-blue-500/5">
+          <div className="brutal-surface p-7 sm:p-10 rounded-2xl max-w-4xl mx-auto">
             <div className="max-w-2xl mb-8">
-              <h3 className="text-2xl font-bold text-white mb-3">
-                Tailored Architecture & Add-on Deliverables
+              <h3 className="text-2xl font-extrabold text-[var(--text-primary)] mb-2.5">
+                Tailored Architecture &amp; Add-on Deliverables
               </h3>
-              <p className="text-gray-300/80 text-sm leading-relaxed">
+              <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
                 Have specific business requirements, complex internal workflows,
                 or high-security needs? We design and build enterprise-grade
                 software to your exact specifications.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4 mb-10">
+            <div className="grid sm:grid-cols-2 gap-3.5 mb-8">
               {activeCategory.deliverables.map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/5"
+                  className="flex items-start gap-3 p-4 rounded-xl bg-[var(--bg-canvas)] border-2 border-[var(--border-ink)]"
                 >
-                  <div className="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-5 h-5 rounded-md bg-[var(--accent-mint-soft)] border border-[var(--border-ink)] text-[var(--text-primary)] flex items-center justify-center shrink-0 mt-0.5">
                     <svg
                       className="w-3.5 h-3.5"
                       fill="none"
@@ -169,18 +162,20 @@ export default function PackagesSection({
                       />
                     </svg>
                   </div>
-                  <span className="text-sm text-gray-200">{item}</span>
+                  <span className="text-sm font-medium text-[var(--text-primary)]">
+                    {item}
+                  </span>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-white/10">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t-2 border-[var(--border-ink)]">
               <div>
-                <p className="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1">
+                <p className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] font-bold mb-1">
                   Pricing Model
                 </p>
-                <p className="text-lg font-bold text-white">
-                  Milestone-Based & Custom Scoped
+                <p className="text-lg font-extrabold text-[var(--text-primary)]">
+                  Milestone-Based &amp; Custom Scoped
                 </p>
               </div>
               <button
@@ -197,8 +192,7 @@ export default function PackagesSection({
                     sourceComponent: "packages-enterprise-proposal",
                   })
                 }
-                className="w-full sm:w-auto px-6 py-3 rounded-xl text-white font-semibold text-sm hover:opacity-95 transition-opacity text-center shadow-lg shadow-blue-600/25 cursor-pointer"
-                style={{ background: theme.gradients.primaryButton }}
+                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-primary-text)] font-bold text-sm brutal-btn cursor-pointer"
               >
                 Request Custom Proposal
               </button>
@@ -206,14 +200,14 @@ export default function PackagesSection({
           </div>
         )}
 
-        {/* View All Packages Button for Home Section */}
+        {/* View All Packages Button */}
         {showViewAllButton && (
-          <div className="mt-16 text-center">
+          <div className="mt-14 text-center">
             <Link
               href="/packages"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black font-bold text-sm hover:bg-gray-100 hover:scale-105 transition-all shadow-[0_0_25px_rgba(255,255,255,0.15)] group"
+              className="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-surface)] hover:bg-[#1e293b] font-bold text-sm brutal-btn group"
             >
-              <span>Explore All Packages & In-Depth Details</span>
+              <span>Explore All Packages &amp; In-Depth Details</span>
               <svg
                 className="w-4 h-4 transition-transform group-hover:translate-x-1"
                 fill="none"

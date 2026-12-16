@@ -21,7 +21,6 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        // Find the first intersecting entry or the one closest to top
         const visibleEntry = entries.find((entry) => entry.isIntersecting);
         if (visibleEntry) {
           setActiveId(visibleEntry.target.id);
@@ -59,15 +58,15 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
   return (
     <nav
       aria-label="Table of contents"
-      className="p-5 rounded-2xl bg-white/[0.025] border border-white/10 backdrop-blur-md"
+      className="p-5 rounded-2xl brutal-surface-sm"
     >
-      <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/5">
+      <div className="flex items-center gap-2 mb-4 pb-3 border-b-2 border-[var(--border-ink)]">
         <svg
-          className="w-4 h-4 text-cyan-400"
+          className="w-4 h-4 text-[var(--accent-primary)]"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
-          strokeWidth={2}
+          strokeWidth={2.2}
         >
           <path
             strokeLinecap="round"
@@ -75,7 +74,7 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
             d="M4 6h16M4 12h10M4 18h14"
           />
         </svg>
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+        <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)]">
           Table of Contents
         </span>
       </div>
@@ -85,12 +84,12 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
           const isActive = activeId === item.id;
           const indentClass =
             item.level === 1
-              ? "pl-0 font-semibold"
+              ? "pl-0 font-bold"
               : item.level === 2
                 ? "pl-2"
                 : item.level === 3
-                  ? "pl-5 text-slate-400"
-                  : "pl-8 text-slate-500";
+                  ? "pl-5 text-[var(--text-muted)]"
+                  : "pl-8 text-[var(--text-muted)]";
 
           return (
             <li key={item.id} className={indentClass}>
@@ -99,8 +98,8 @@ export default function TableOfContents({ toc }: TableOfContentsProps) {
                 onClick={(e) => scrollToHeading(e, item.id)}
                 className={`block py-1.5 transition-all leading-snug rounded-md px-2 ${
                   isActive
-                    ? "text-cyan-300 bg-cyan-500/10 font-bold border-l-2 border-cyan-400 pl-2.5"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.02]"
+                    ? "text-[var(--text-primary)] bg-[var(--accent-cyan-soft)] font-bold border-l-3 border-[var(--border-ink)] pl-2.5"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-alt)]"
                 }`}
               >
                 {item.title}
