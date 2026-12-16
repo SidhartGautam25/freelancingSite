@@ -156,19 +156,21 @@ export default function ContactFooter() {
                   {siteConfig.location}
                 </span>
               </li>
-              <li className="pt-2 flex gap-4 font-semibold">
-                {siteConfig.socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[var(--accent-primary)] transition-colors"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              </li>
+              {siteConfig.socialLinks.length > 0 && (
+                <li className="pt-2 flex gap-4 font-semibold">
+                  {siteConfig.socialLinks.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[var(--accent-primary)] transition-colors"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </li>
+              )}
             </ul>
           </div>
         </div>

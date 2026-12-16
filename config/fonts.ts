@@ -24,12 +24,14 @@ export const fontMono = Geist_Mono({
   display: "swap",
 });
 
+// Preload false so non-blog routes (like `/`) don't spend bandwidth preloading serif glyphs
 export const fontSerif = Lora({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 export const fontVariablesClassName = [

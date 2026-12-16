@@ -2,11 +2,73 @@
 
 import Link from "next/link";
 import { useRecentArticles } from "@/app/hooks/useRecentArticles";
+import { ArticleSummary } from "@/lib/blogApi";
 import BlogCard from "./BlogCard";
 import { theme } from "@/theme/themeConfig";
 
-export default function RecentBlogSection() {
+interface RecentBlogSectionProps {
+  initialArticles?: ArticleSummary[];
+}
+
+function ClientRecentBlogFallback() {
   const { articles, loading, error } = useRecentArticles(3);
+
+  if (loading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {[1, 2, 3].map((i) => (
+          <div
+            key={i}
+            className="rounded-2xl brutal-surface p-6 flex flex-col justify-between h-[400px] animate-pulse"
+          >
+            <div>
+              <div className="w-full aspect-[16/9] rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border-muted)] mb-5" />
+              <div className="w-24 h-5 rounded-full bg-[var(--bg-surface-alt)] mb-3" />
+              <div className="w-3/4 h-6 rounded bg-[var(--bg-surface-alt)] mb-3" />
+              <div className="w-full h-4 rounded bg-[var(--bg-surface-alt)] mb-2" />
+              <div className="w-2/3 h-4 rounded bg-[var(--bg-surface-alt)]" />
+            </div>
+            <div className="pt-4 border-t border-[var(--border-muted)] flex items-center justify-between">
+              <div className="w-20 h-4 rounded bg-[var(--bg-surface-alt)]" />
+              <div className="w-12 h-4 rounded bg-[var(--bg-surface-alt)]" />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (error && articles.length === 0) {
+    return (
+      <div className="text-center py-12 px-6 rounded-2xl brutal-surface max-w-lg mx-auto">
+        <p className="text-[var(--text-secondary)] text-sm mb-5">
+          Our latest articles are currently updating. Browse the complete
+          publication archive.
+        </p>
+        <Link
+          href="/blog"
+          className="inline-flex px-6 py-3 rounded-xl bg-[var(--text-primary)] text-[var(--bg-surface)] font-bold text-xs brutal-btn"
+        >
+          Browse Blog Archive
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      {articles.map((article) => (
+        <BlogCard key={article.id} article={article} />
+      ))}
+    </div>
+  );
+}
+
+export default function RecentBlogSection({
+  initialArticles,
+}: RecentBlogSectionProps) {
+  const hasServerArticles =
+    Array.isArray(initialArticles) && initialArticles.length > 0;
 
   return (
     <section
@@ -37,47 +99,15 @@ export default function RecentBlogSection() {
           </p>
         </div>
 
-        {/* Content State */}
-        {loading ? (
+        {/* Render server-fetched articles immediately for SEO & zero-waterfall performance */}
+        {hasServerArticles ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="rounded-2xl brutal-surface p-6 flex flex-col justify-between h-[400px] animate-pulse"
-              >
-                <div>
-                  <div className="w-full aspect-[16/9] rounded-xl bg-[var(--bg-surface-alt)] border border-[var(--border-muted)] mb-5" />
-                  <div className="w-24 h-5 rounded-full bg-[var(--bg-surface-alt)] mb-3" />
-                  <div className="w-3/4 h-6 rounded bg-[var(--bg-surface-alt)] mb-3" />
-                  <div className="w-full h-4 rounded bg-[var(--bg-surface-alt)] mb-2" />
-                  <div className="w-2/3 h-4 rounded bg-[var(--bg-surface-alt)]" />
-                </div>
-                <div className="pt-4 border-t border-[var(--border-muted)] flex items-center justify-between">
-                  <div className="w-20 h-4 rounded bg-[var(--bg-surface-alt)]" />
-                  <div className="w-12 h-4 rounded bg-[var(--bg-surface-alt)]" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : error && articles.length === 0 ? (
-          <div className="text-center py-12 px-6 rounded-2xl brutal-surface max-w-lg mx-auto">
-            <p className="text-[var(--text-secondary)] text-sm mb-5">
-              Our latest articles are currently updating. Browse the complete
-              publication archive.
-            </p>
-            <Link
-              href="/blog"
-              className="inline-flex px-6 py-3 rounded-xl bg-[var(--text-primary)] text-[var(--bg-surface)] font-bold text-xs brutal-btn"
-            >
-              Browse Blog Archive
-            </Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {articles.map((article) => (
+            {initialArticles.map((article) => (
               <BlogCard key={article.id} article={article} />
             ))}
           </div>
+        ) : (
+          <ClientRecentBlogFallback />
         )}
 
         {/* Action Button */}

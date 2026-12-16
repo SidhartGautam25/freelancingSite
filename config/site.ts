@@ -1,3 +1,8 @@
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
 export const siteConfig = {
   name: "devlooper studio",
   brandLeft: "devlooper",
@@ -22,9 +27,6 @@ export const siteConfig = {
     { label: "Work", href: "/#work" },
     { label: "Contact", href: "/#contact" },
   ],
-  socialLinks: [
-    { label: "GitHub", href: "https://github.com" },
-    { label: "LinkedIn", href: "https://linkedin.com" },
-    { label: "Twitter", href: "https://twitter.com" },
-  ],
+  // Add verified profile URLs here (e.g. Instagram, GitHub, LinkedIn) so JSON-LD `sameAs` only lists real studio pages
+  socialLinks: [] as SocialLink[],
 } as const;

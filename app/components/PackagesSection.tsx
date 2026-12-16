@@ -200,28 +200,52 @@ export default function PackagesSection({
           </div>
         )}
 
-        {/* View All Packages Button */}
+        {/* View All Packages Button & Crawlable Service Line Overview */}
         {showViewAllButton && (
-          <div className="mt-14 text-center">
-            <Link
-              href="/packages"
-              className="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-surface)] hover:bg-[#1e293b] font-bold text-sm brutal-btn group"
-            >
-              <span>Explore All Packages &amp; In-Depth Details</span>
-              <svg
-                className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
+          <div className="mt-14 space-y-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+              {services.map((svc, idx) => (
+                <Link
+                  key={svc.category}
+                  href="/packages"
+                  className="p-5 rounded-xl bg-[var(--bg-surface)] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--bg-surface-alt)] transition-colors text-left"
+                >
+                  <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mb-1">
+                    {`0${idx + 1} // Service Line`}
+                  </span>
+                  <h3 className="text-base font-extrabold text-[var(--text-primary)] mb-1">
+                    {svc.category}
+                  </h3>
+                  {svc.description && (
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                      {svc.description}
+                    </p>
+                  )}
+                </Link>
+              ))}
+            </div>
+
+            <div className="text-center">
+              <Link
+                href="/packages"
+                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-surface)] hover:bg-[#1e293b] font-bold text-sm brutal-btn group"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
-              </svg>
-            </Link>
+                <span>Explore All Packages &amp; In-Depth Details</span>
+                <svg
+                  className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </Link>
+            </div>
           </div>
         )}
       </div>
