@@ -9,7 +9,7 @@ import ContactFooter from "./components/ContactFooter";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0b0f19] text-slate-100">
+    <main className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       <Navbar />
       <HeroSection />
       <Services />

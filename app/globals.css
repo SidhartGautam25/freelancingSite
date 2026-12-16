@@ -1,95 +1,132 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
-  --color-glass: rgba(255, 255, 255, 0.04);
-  --color-glass-border: rgba(255, 255, 255, 0.1);
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
-  --color-accent-cyan: #06b6d4;
-  --color-accent-amber: #f59e0b;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-ink: var(--text-primary);
+  --color-primary: var(--accent-primary);
+  --color-highlight: var(--accent-highlight);
 }
 
 @layer base {
   :root {
-    --bg-base: #0b0f19;
-    --primary: #3b82f6;
-    --primary-glow: rgba(59, 130, 246, 0.2);
-    --secondary: #8b5cf6;
+    --bg-canvas: #f8f7f4;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f1efe9;
+    --bg-surface-subtle: #f4f2ec;
+    --text-primary: #111827;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border-ink: #111827;
+    --border-muted: #d6d3cd;
+    --shadow-ink: #111827;
+    --accent-primary: #2563eb;
+    --accent-primary-hover: #1d4ed8;
+    --accent-primary-text: #ffffff;
+    --accent-highlight: #fde047;
     --accent-cyan: #06b6d4;
+    --accent-cyan-soft: #cffafe;
+    --accent-mint-soft: #a7f3d0;
+    --accent-violet-soft: #ddd6fe;
+    --accent-warm-soft: #fef08a;
+    --accent-rose-soft: #fecdd3;
+    --accent-emerald: #059669;
+    --accent-rose: #e11d48;
+    --code-bg: #0f172a;
+    --code-header-bg: #1e293b;
+    --border-width: 2px;
+    --radius-card: 16px;
+    --radius-button: 12px;
+    --radius-pill: 9999px;
+    --shadow-sm: 2px 2px 0px #111827;
+    --shadow-md: 4px 4px 0px #111827;
+    --shadow-lg: 6px 6px 0px #111827;
   }
 
   body {
-    background-color: #0b0f19;
-    color: #f1f5f9;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
     overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
   }
 }
 
 @layer utilities {
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  
-  .glass-nav {
-    background: rgba(11, 15, 25, 0.82);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  /* Refined Neo-Brutalist primitives */
+  .brutal-surface {
+    background-color: var(--bg-surface);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-md);
   }
 
-  /* Multi-color gradient (Soft Sky Blue -> Lavender -> Cyan) */
-  .text-gradient {
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-image: linear-gradient(135deg, #93c5fd 0%, #c4b5fd 45%, #67e8f9 100%);
+  .brutal-surface-sm {
+    background-color: var(--bg-surface);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-sm);
   }
 
-  .text-gradient-warm {
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-image: linear-gradient(135deg, #fdba74 0%, #fb7185 50%, #c4b5fd 100%);
+  .brutal-card-interactive {
+    background-color: var(--bg-surface);
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-md);
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
   }
 
-  /* Background pattern utilities */
+  .brutal-card-interactive:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .brutal-btn {
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: var(--shadow-sm);
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .brutal-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .brutal-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px var(--shadow-ink);
+  }
+
+  .brutal-nav {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: var(--border-width) solid var(--border-ink);
+  }
+
+  .brutal-highlight {
+    background-color: var(--accent-highlight);
+    color: var(--text-primary);
+    padding: 0.05em 0.28em;
+    border: var(--border-width) solid var(--border-ink);
+    box-shadow: 2px 2px 0px var(--shadow-ink);
+    display: inline-block;
+  }
+
   .bg-grid-boxes {
-    background-image: 
-      linear-gradient(to right, rgba(96, 165, 250, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(96, 165, 250, 0.045) 1px, transparent 1px);
-    background-size: 28px 28px;
+    background-image:
+      linear-gradient(to right, rgba(17, 24, 39, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 24, 39, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 
   .bg-dot-matrix {
-    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(17, 24, 39, 0.12) 1px, transparent 1px);
     background-size: 22px 22px;
-  }
-
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: 0.16;
-    z-index: 0;
-    pointer-events: none;
-    animation: float 20s infinite ease-in-out alternate;
-  }
-
-  .orb-purple {
-    background: #6366f1;
-  }
-
-  .orb-blue {
-    background: #2563eb;
-  }
-
-  .orb-cyan {
-    background: #0ea5e9;
   }
 
   .animate-marquee {
@@ -106,12 +143,6 @@
   }
 }
 
-@keyframes float {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(5%, 5%) scale(1.1); }
-  100% { transform: translate(-5%, 10%) scale(0.9); }
-}
-
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-100%); }
@@ -122,7 +153,7 @@
   100% { transform: translateX(0); }
 }
 
-/* IDE Code Block Syntax Highlighting (Modern One Dark / IDE Theme) */
+/* IDE Code Block Syntax Highlighting (High-contrast One Dark inside code cards) */
 .code-ide .token.comment,
 .code-ide .token.prolog,
 .code-ide .token.doctype,
@@ -186,4 +217,3 @@
 .code-ide .token.bold {
   font-weight: bold;
 }
-

@@ -4,25 +4,25 @@ const projects = [
   {
     name: "marqstats.com",
     tag: "Market Analytics",
-    color: "from-blue-600/35 to-indigo-950/60",
+    accentBg: "bg-[var(--accent-cyan-soft)]",
     link: "https://marqstats.com",
   },
   {
     name: "godrejpropertypune.com",
     tag: "Real Estate Portal",
-    color: "from-amber-500/35 to-orange-950/60",
+    accentBg: "bg-[var(--accent-warm-soft)]",
     link: "https://godrejpropertypune.com",
   },
   {
     name: "maalikmemorial.co.in",
     tag: "Memorial Portal",
-    color: "from-purple-600/35 to-violet-950/60",
+    accentBg: "bg-[var(--accent-violet-soft)]",
     link: "https://maalikmemorial.co.in/",
   },
   {
     name: "snapbharat.com",
     tag: "Digital Platform",
-    color: "from-rose-500/35 to-pink-950/60",
+    accentBg: "bg-[var(--accent-rose-soft)]",
     link: "https://snapbharat.com",
   },
 ];
@@ -30,7 +30,7 @@ const projects = [
 interface Project {
   name: string;
   tag: string;
-  color: string;
+  accentBg: string;
   link: string;
 }
 
@@ -40,23 +40,32 @@ function ProjectCard({ proj }: { proj: Project }) {
       href={proj.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative rounded-3xl overflow-hidden glass-panel w-[300px] sm:w-[380px] md:w-[450px] aspect-[16/10] cursor-pointer block shrink-0 border border-white/10 hover:border-white/30 transition-all duration-300"
+      className="group relative rounded-2xl overflow-hidden brutal-card-interactive w-[300px] sm:w-[370px] md:w-[420px] shrink-0 flex flex-col justify-between"
     >
+      {/* Top Preview Window Header */}
       <div
-        className={`absolute inset-0 bg-gradient-to-br ${proj.color} group-hover:scale-110 transition-transform duration-700 ease-out`}
-      />
-
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
-
-      <div className="absolute bottom-0 left-0 p-6 md:p-8 w-full translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-        <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold tracking-wider mb-3 text-white border border-white/10">
+        className={`px-5 py-4 border-b-2 border-[var(--border-ink)] flex items-center justify-between ${proj.accentBg}`}
+      >
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-ink)]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-ink)]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-ink)]" />
+        </div>
+        <span className="px-3 py-0.5 bg-[var(--bg-surface)] border border-[var(--border-ink)] rounded-full text-[11px] font-mono font-bold tracking-wide text-[var(--text-primary)]">
           {proj.tag}
         </span>
-        <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
+      </div>
+
+      {/* Card Body */}
+      <div className="p-6 md:p-7 bg-[var(--bg-surface)]">
+        <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+          Production Deployment
+        </p>
+        <h3 className="text-xl md:text-2xl font-extrabold text-[var(--text-primary)] mb-4">
           {proj.name}
         </h3>
-        <span className="text-sm text-gray-300 group-hover:text-white transition-colors duration-300 flex items-center gap-1.5 font-medium">
-          Visit website
+        <span className="text-sm font-bold text-[var(--accent-primary)] group-hover:text-[var(--accent-primary-hover)] transition-colors inline-flex items-center gap-1.5">
+          <span>Visit website</span>
           <svg
             className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
             fill="none"
@@ -66,7 +75,7 @@ function ProjectCard({ proj }: { proj: Project }) {
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth={2}
+              strokeWidth={2.2}
               d="M14 5l7 7m0 0l-7 7m7-7H3"
             />
           </svg>
@@ -80,21 +89,21 @@ export default function ProjectsGallery() {
   return (
     <section
       id="work"
-      className="relative py-28 z-10 overflow-hidden border-t border-b border-white/5"
-      style={theme.sections.projects.style}
+      className="relative py-24 z-10 overflow-hidden bg-[var(--bg-surface)] border-b-2 border-[var(--border-ink)]"
     >
-      <div className="max-w-7xl mx-auto px-6 mb-16">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
           <div>
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 border ${theme.sections.projects.badgeClass}`}
-            >
-              Case Studies & Deliveries
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider mb-4 bg-[var(--accent-cyan-soft)] text-[#0e7490] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)]">
+              {theme.sections.projects.badgeText}
             </div>
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-100">
-              Featured <span className="text-gradient">Client Work</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold mb-3 text-[var(--text-primary)] tracking-tight">
+              Featured{" "}
+              <span className="underline decoration-4 decoration-[var(--accent-highlight)] underline-offset-4">
+                Client Work
+              </span>
             </h2>
-            <p className="text-slate-300/90 max-w-xl text-base">
+            <p className="text-[var(--text-secondary)] max-w-xl text-base">
               A selection of our latest bespoke web platforms, software portals,
               and client success stories.
             </p>
@@ -102,20 +111,18 @@ export default function ProjectsGallery() {
         </div>
       </div>
 
-      {/* Edge Gradients for seamless fade */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[#0b0f19] to-transparent z-20 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[#0b0f19] to-transparent z-20 pointer-events-none" />
+      {/* Edge Fades */}
+      <div className="hidden sm:block absolute left-0 top-0 bottom-0 w-16 md:w-28 bg-gradient-to-r from-[var(--bg-surface)] to-transparent z-20 pointer-events-none" />
+      <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-16 md:w-28 bg-gradient-to-l from-[var(--bg-surface)] to-transparent z-20 pointer-events-none" />
 
       {/* Horizontal Scrolling Track */}
       <div className="marquee-container relative flex overflow-x-hidden w-full py-4">
-        {/* Set 1 */}
         <div className="flex animate-marquee pr-6 gap-6 shrink-0">
           {projects.map((proj, i) => (
             <ProjectCard key={`p1-${i}`} proj={proj} />
           ))}
         </div>
 
-        {/* Set 2 (Identical duplicate) */}
         <div
           className="flex animate-marquee pr-6 gap-6 shrink-0"
           aria-hidden="true"

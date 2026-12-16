@@ -1,7 +1,6 @@
 "use client";
 
 import { PackageItem } from "@/data/packagesData";
-import { theme } from "@/theme/themeConfig";
 import { useInquiryModal } from "@/app/context/InquiryModalContext";
 
 interface PackageCardProps {
@@ -17,61 +16,58 @@ export default function PackageCard({ pkg }: PackageCardProps) {
 
   return (
     <div
-      className={`relative glass-panel rounded-3xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-2 ${
-        pkg.popular
-          ? "border-blue-500/50 shadow-xl shadow-blue-500/10 hover:border-blue-400/70"
-          : "border-white/10 hover:border-white/25"
+      className={`relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between brutal-card-interactive ${
+        pkg.popular ? "ring-2 ring-[var(--accent-primary)] ring-offset-2 ring-offset-[var(--bg-canvas)]" : ""
       }`}
     >
       {pkg.popular && (
-        <div
-          className="absolute -top-3.5 right-6 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md"
-          style={{ background: theme.gradients.primaryButton }}
-        >
+        <div className="absolute -top-3.5 right-5 bg-[var(--accent-highlight)] text-[var(--text-primary)] border-2 border-[var(--border-ink)] shadow-[var(--shadow-sm)] text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full">
           Most Popular
         </div>
       )}
 
       <div>
         {/* Header */}
-        <div className="mb-6">
-          <h3 className="text-xl font-bold text-slate-100 mb-2">{pkg.name}</h3>
+        <div className="mb-5">
+          <h3 className="text-xl font-bold text-[var(--text-primary)] mb-2">
+            {pkg.name}
+          </h3>
           <div className="flex items-baseline gap-1.5">
             {isStartingPrice && (
-              <span className="text-xs uppercase text-slate-400 font-semibold tracking-wider">
+              <span className="text-[11px] font-mono uppercase text-[var(--text-muted)] font-bold tracking-wider">
                 Starting at
               </span>
             )}
-            <span className="text-3xl md:text-4xl font-extrabold text-slate-100">
+            <span className="text-3xl md:text-4xl font-extrabold text-[var(--text-primary)]">
               {formattedPrice}
             </span>
           </div>
 
           {pkg.max_pages && (
-            <div className="inline-block mt-3 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 border border-blue-500/20 text-blue-300">
+            <div className="inline-block mt-3 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[var(--accent-cyan-soft)] border border-[var(--border-ink)] text-[var(--text-primary)]">
               Up to {pkg.max_pages} Pages Included
             </div>
           )}
         </div>
 
         {/* Features List */}
-        <div className="border-t border-white/10 pt-5 mb-8">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">
+        <div className="border-t border-[var(--border-muted)] pt-5 mb-7">
+          <p className="text-[11px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-wider mb-3.5">
             Included Features
           </p>
-          <ul className="space-y-3">
+          <ul className="space-y-2.5">
             {pkg.features.map((feature, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-3 text-sm text-slate-300 leading-snug"
+                className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)] leading-snug"
               >
-                <div className="w-5 h-5 rounded-full bg-blue-500/15 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-md bg-[var(--accent-mint-soft)] border border-[var(--border-ink)] flex items-center justify-center shrink-0 mt-0.5">
                   <svg
-                    className="w-3.5 h-3.5 text-blue-400"
+                    className="w-3 h-3 text-[var(--text-primary)]"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
-                    strokeWidth={2.5}
+                    strokeWidth={3}
                   >
                     <path
                       strokeLinecap="round"
@@ -100,16 +96,11 @@ export default function PackageCard({ pkg }: PackageCardProps) {
             sourceComponent: "package-card",
           })
         }
-        className={`w-full py-3 px-5 rounded-xl font-semibold text-sm text-center transition-all duration-200 block cursor-pointer ${
+        className={`w-full py-3 px-5 rounded-xl font-bold text-sm text-center brutal-btn cursor-pointer ${
           pkg.popular
-            ? "text-white hover:opacity-95 shadow-lg shadow-blue-500/20"
-            : "bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10"
+            ? "bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[var(--accent-primary-text)]"
+            : "bg-[var(--bg-canvas)] hover:bg-[var(--bg-surface-alt)] text-[var(--text-primary)]"
         }`}
-        style={
-          pkg.popular
-            ? { background: theme.gradients.primaryButton }
-            : undefined
-        }
       >
         Choose {pkg.name}
       </button>

@@ -1,3 +1,5 @@
+import { apiConfig, buildApiUrl, resolveAssetUrl } from "@/config/api";
+
 /**
  * Public Blog API Client for DevLooper Articles
  * Read-only client interacting with the workspace public article endpoints.
@@ -17,8 +19,8 @@ export type TechStack = {
 };
 
 export type ArticleTocItem = {
-  id: string; // same as heading block.id — use as DOM id
-  title: string; // sidebar label: tocLabel if set, else heading text
+  id: string;
+  title: string;
   level: 1 | 2 | 3 | 4;
 };
 
@@ -35,19 +37,19 @@ export type ArticleBlock =
       id: string;
       type: "heading";
       level: 1 | 2 | 3 | 4;
-      text: string; // on-page heading text
-      tocLabel?: string; // sidebar title if present; do NOT use this as the heading
+      text: string;
+      tocLabel?: string;
     }
   | {
       id: string;
       type: "paragraph";
-      html: string; // sanitized HTML: mark, u, strong, em, b, i, br, span
+      html: string;
     }
   | {
       id: string;
       type: "code";
-      language: string; // typescript, javascript, python, go, rust, java, sql, bash, json, html, css, prisma, text, ...
-      code: string; // raw source code; NOT HTML
+      language: string;
+      code: string;
     }
   | {
       id: string;
@@ -80,28 +82,15 @@ export type Article = ArticleSummary & {
   content: { blocks: ArticleBlock[] };
 };
 
-const getBaseUrl = (): string =>
-  (
-    process.env.NEXT_PUBLIC_BACKEND_API_URL ||
-    "https://workspace.devlooperstudio.com"
-  ).replace(/\/+$/, "");
-
 export function publicAssetUrl(path: string | null | undefined): string {
-  if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://")) return path;
-  const base = (
-    process.env.NEXT_PUBLIC_ASSET_BASE_URL ||
-    process.env.NEXT_PUBLIC_BACKEND_API_URL ||
-    "https://workspace.devlooperstudio.com"
-  ).replace(/\/+$/, "");
-  return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
+  return resolveAssetUrl(path);
 }
 
 async function apiGet<T>(path: string): Promise<T> {
-  const url = `${getBaseUrl()}${path.startsWith("/") ? "" : "/"}${path}`;
+  const url = buildApiUrl(path);
 
   const res = await fetch(url, {
-    next: { revalidate: 60 },
+    next: { revalidate: apiConfig.revalidateSeconds },
   });
 
   if (!res.ok) {
@@ -142,14 +131,14 @@ export async function listArticles(params?: {
   if (params?.q) searchParams.set("q", params.q);
 
   const query = searchParams.toString();
-  const endpoint = `/api/public/articles${query ? `?${query}` : ""}`;
+  const endpoint = `${apiConfig.endpoints.articles}${query ? `?${query}` : ""}`;
   return apiGet<ArticleSummary[]>(endpoint);
 }
 
 export async function getArticle(slug: string): Promise<Article> {
-  return apiGet<Article>(`/api/public/articles/${encodeURIComponent(slug)}`);
+  return apiGet<Article>(apiConfig.endpoints.articleBySlug(slug));
 }
 
 export async function listTechStacks(): Promise<TechStack[]> {
-  return apiGet<TechStack[]>("/api/public/tech-stacks");
+  return apiGet<TechStack[]>(apiConfig.endpoints.techStacks);
 }

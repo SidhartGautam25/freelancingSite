@@ -1,6 +1,8 @@
+import { apiConfig, buildApiUrl } from "@/config/api";
+
 /**
  * Lead Inquiry API Client
- * Submits lead data to the central devlooper studio backend
+ * Submits lead data to the configured devlooper studio backend
  */
 
 export interface SelectedPackagePayload {
@@ -40,16 +42,10 @@ export type LeadInquiryResponse =
   | LeadInquirySuccessResponse
   | LeadInquiryErrorResponse;
 
-const DEFAULT_BACKEND_URL = "https://workspace.devlooperstudio.com";
-
 export async function submitLeadInquiry(
   payload: LeadInquiryPayload,
 ): Promise<LeadInquiryResponse> {
-  const backendBase =
-    process.env.NEXT_PUBLIC_BACKEND_API_URL?.replace(/\/+$/, "") ||
-    DEFAULT_BACKEND_URL;
-
-  const endpoint = `${backendBase}/api/leads`;
+  const endpoint = buildApiUrl(apiConfig.endpoints.leads);
 
   try {
     const res = await fetch(endpoint, {

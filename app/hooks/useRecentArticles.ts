@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { ArticleSummary } from "@/lib/blogApi";
+import { apiConfig, buildApiUrl } from "@/config/api";
 
 export interface UseRecentArticlesResult {
   articles: ArticleSummary[];
@@ -20,8 +21,8 @@ export function useRecentArticles(limit: number = 3): UseRecentArticlesResult {
     setError(null);
 
     try {
-      // First attempt: Call our local internal Next.js route handler
-      const res = await fetch(`/api/articles/recent?limit=${limit}`);
+      // First attempt: Call our local Next.js route handler
+      const res = await fetch(apiConfig.endpoints.localRecentArticles(limit));
       if (res.ok) {
         const json = await res.json();
         if (json.success && Array.isArray(json.data)) {
@@ -31,11 +32,8 @@ export function useRecentArticles(limit: number = 3): UseRecentArticlesResult {
         }
       }
 
-      // Fallback: If local route had an issue, attempt direct workspace public endpoint
-      const backendUrl =
-        process.env.NEXT_PUBLIC_BACKEND_API_URL ||
-        "https://workspace.devlooperstudio.com";
-      const directRes = await fetch(`${backendUrl}/api/public/articles`);
+      // Fallback: Call configured backend public articles endpoint
+      const directRes = await fetch(buildApiUrl(apiConfig.endpoints.articles));
       if (directRes.ok) {
         const directJson = await directRes.json();
         if (directJson.success && Array.isArray(directJson.data)) {
