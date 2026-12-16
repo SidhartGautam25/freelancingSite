@@ -45,9 +45,6 @@ export const metadata: Metadata = {
     address: true,
     telephone: true,
   },
-  alternates: {
-    canonical: siteUrl,
-  },
   icons: {
     icon: [
       { url: "/brand-logo.png", sizes: "any" },
@@ -64,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
+    url: `${siteUrl}/`,
     title:
       "devlooperstudio | Bespoke Web Engineering, Mobile Apps & Custom Software",
     description: siteConfig.description,
@@ -98,6 +95,8 @@ export const metadata: Metadata = {
   },
 };
 
+const sameAsLinks = siteConfig.socialLinks.map((s) => s.href);
+
 const jsonLdSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -105,7 +104,7 @@ const jsonLdSchema = {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: siteConfig.name,
-      url: siteUrl,
+      url: `${siteUrl}/`,
       logo: {
         "@type": "ImageObject",
         url: `${siteUrl}/brand-logo.png`,
@@ -115,7 +114,7 @@ const jsonLdSchema = {
       image: `${siteUrl}/brand-logo.png`,
       description:
         "High-end bespoke web engineering, cross-platform apps, and custom software studio.",
-      sameAs: siteConfig.socialLinks.map((s) => s.href),
+      ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {}),
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
@@ -126,7 +125,7 @@ const jsonLdSchema = {
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      url: siteUrl,
+      url: `${siteUrl}/`,
       name: siteConfig.name,
       description:
         "High-end bespoke web development, design, and software engineering for modern startups and businesses.",
@@ -138,7 +137,7 @@ const jsonLdSchema = {
       "@type": "ProfessionalService",
       "@id": `${siteUrl}/#service`,
       name: siteConfig.name,
-      url: siteUrl,
+      url: `${siteUrl}/`,
       logo: `${siteUrl}/brand-logo.png`,
       image: `${siteUrl}${siteConfig.ogImage}`,
       priceRange: "₹₹",

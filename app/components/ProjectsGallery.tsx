@@ -4,24 +4,36 @@ const projects = [
   {
     name: "marqstats.com",
     tag: "Market Analytics",
+    summary:
+      "Data-driven market analytics web platform engineered for fast reporting, clean financial visualizations, and responsive performance.",
+    stack: ["Next.js", "TypeScript", "Analytics"],
     accentBg: "bg-[var(--accent-cyan-soft)]",
     link: "https://marqstats.com",
   },
   {
     name: "godrejpropertypune.com",
     tag: "Real Estate Portal",
+    summary:
+      "High-converting property showcase and lead-capture portal built with structured on-page SEO and sub-second page transitions.",
+    stack: ["Web Platform", "Technical SEO", "Lead Capture"],
     accentBg: "bg-[var(--accent-warm-soft)]",
     link: "https://godrejpropertypune.com",
   },
   {
     name: "maalikmemorial.co.in",
     tag: "Memorial Portal",
+    summary:
+      "Accessible community & memorial portal designed with calm editorial typography, reliable hosting, and fast mobile navigation.",
+    stack: ["Responsive UI", "Performance", "Custom CMS"],
     accentBg: "bg-[var(--accent-violet-soft)]",
     link: "https://maalikmemorial.co.in/",
   },
   {
     name: "snapbharat.com",
     tag: "Digital Platform",
+    summary:
+      "Scalable consumer digital platform crafted for quick content discovery, modular APIs, and smooth cross-device rendering.",
+    stack: ["Full-Stack", "Cloud", "API Integration"],
     accentBg: "bg-[var(--accent-rose-soft)]",
     link: "https://snapbharat.com",
   },
@@ -30,16 +42,25 @@ const projects = [
 interface Project {
   name: string;
   tag: string;
+  summary: string;
+  stack: string[];
   accentBg: string;
   link: string;
 }
 
-function ProjectCard({ proj }: { proj: Project }) {
+function ProjectCard({
+  proj,
+  isClone = false,
+}: {
+  proj: Project;
+  isClone?: boolean;
+}) {
   return (
     <a
       href={proj.link}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={isClone ? -1 : undefined}
       className="group relative rounded-2xl overflow-hidden brutal-card-interactive w-[300px] sm:w-[370px] md:w-[420px] shrink-0 flex flex-col justify-between"
     >
       {/* Top Preview Window Header */}
@@ -57,13 +78,28 @@ function ProjectCard({ proj }: { proj: Project }) {
       </div>
 
       {/* Card Body */}
-      <div className="p-6 md:p-7 bg-[var(--bg-surface)]">
-        <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
-          Production Deployment
-        </p>
-        <h3 className="text-xl md:text-2xl font-extrabold text-[var(--text-primary)] mb-4">
-          {proj.name}
-        </h3>
+      <div className="p-6 md:p-7 bg-[var(--bg-surface)] flex-1 flex flex-col justify-between">
+        <div>
+          <p className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
+            Production Deployment
+          </p>
+          <h3 className="text-xl md:text-2xl font-extrabold text-[var(--text-primary)] mb-2.5">
+            {proj.name}
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+            {proj.summary}
+          </p>
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {proj.stack.map((tech) => (
+              <span
+                key={tech}
+                className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-md bg-[var(--bg-canvas)] border border-[var(--border-muted)] text-[var(--text-secondary)]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
         <span className="text-sm font-bold text-[var(--accent-primary)] group-hover:text-[var(--accent-primary-hover)] transition-colors inline-flex items-center gap-1.5">
           <span>Visit website</span>
           <svg
@@ -105,7 +141,7 @@ export default function ProjectsGallery() {
             </h2>
             <p className="text-[var(--text-secondary)] max-w-xl text-base">
               A selection of our latest bespoke web platforms, software portals,
-              and client success stories.
+              and production web deliveries.
             </p>
           </div>
         </div>
@@ -128,7 +164,7 @@ export default function ProjectsGallery() {
           aria-hidden="true"
         >
           {projects.map((proj, i) => (
-            <ProjectCard key={`p2-${i}`} proj={proj} />
+            <ProjectCard key={`p2-${i}`} proj={proj} isClone={true} />
           ))}
         </div>
       </div>

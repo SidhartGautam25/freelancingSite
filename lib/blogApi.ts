@@ -91,6 +91,7 @@ async function apiGet<T>(path: string): Promise<T> {
 
   const res = await fetch(url, {
     next: { revalidate: apiConfig.revalidateSeconds },
+    signal: AbortSignal.timeout(apiConfig.timeoutMs),
   });
 
   if (!res.ok) {
